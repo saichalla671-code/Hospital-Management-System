@@ -1,0 +1,21 @@
+
+
+services:
+  backend:
+    image: hms-backend:1.3
+    container_name: hms-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: ${TIDB_URL}
+      SPRING_DATASOURCE_USERNAME: ${TIDB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${TIDB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  frontend:
+    image: hms-frontend:1.0
+    container_name: hms-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

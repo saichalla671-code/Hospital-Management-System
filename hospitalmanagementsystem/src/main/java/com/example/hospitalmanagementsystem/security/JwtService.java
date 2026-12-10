@@ -1,9 +1,11 @@
+
 package com.example.hospitalmanagementsystem.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -12,16 +14,15 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY =
-            "VGhpc0lzQVNlY3VyZVNlY3JldEtleUZvckhvc3BpdGFsTWFuYWdlbWVudA==";
+    @Value("${jwt.secret}")
+    private String secretKey;
 
     private static final long EXPIRATION_TIME =
             1000 * 60 * 60; // 1 hour
 
     private SecretKey getSigningKey() {
-
         byte[] keyBytes =
-                Decoders.BASE64.decode(SECRET_KEY);
+                Decoders.BASE64.decode(secretKey);
 
         return Keys.hmacShaKeyFor(keyBytes);
     }
@@ -68,9 +69,7 @@ public class JwtService {
     }
 
     // Validate token
-    public boolean isTokenValid(
-            String token,
-            String username) {
+    public boolean isTokenValid(String token, String username) {
 
         String extractedUsername =
                 extractUsername(token);

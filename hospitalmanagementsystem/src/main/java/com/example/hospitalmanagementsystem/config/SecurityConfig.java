@@ -1,3 +1,4 @@
+
 package com.example.hospitalmanagementsystem.config;
 
 import com.example.hospitalmanagementsystem.security.JwtAuthenticationFilter;
@@ -45,7 +46,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("http://localhost:5173", "http://localhost:3000")
         );
 
         configuration.setAllowedMethods(

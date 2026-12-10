@@ -33,8 +33,8 @@ public class JwtAuthenticationFilter
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        String authHeader =
-                request.getHeader("Authorization");
+        String authHeader =  request.getHeader("Authorization");
+
 
         if (authHeader == null ||
                 !authHeader.startsWith("Bearer ")) {
@@ -75,6 +75,9 @@ public class JwtAuthenticationFilter
                 String role =
                         jwtService.extractRole(token);
 
+
+
+
                 User userDetails =
                         (User) User
                                 .withUsername(username)
@@ -101,6 +104,7 @@ public class JwtAuthenticationFilter
                         .setAuthentication(
                                 authentication
                         );
+
             }
         }
 
